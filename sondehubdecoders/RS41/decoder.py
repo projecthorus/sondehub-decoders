@@ -33,8 +33,8 @@ RS41_BLOCK_SGM_xTU = 0x7F
 RS41_BLOCK_EMPTY = 0x76
 RS41_BLOCK_ENCRYPTED = 0x80
 RS41_BLOCK_POSDATETIME = 0x82
-RS41_BLOCK_AUTH = 0x83
-RS41_BLOCK_UNKNOWN = 0x96
+RS41_BLOCK_NEWGPS = 0x83
+RS41_BLOCK_AUTH = 0x96
 
 # Expected block lengths
 RS41_FRAME_HEADER_LEN = 8
@@ -59,7 +59,7 @@ RS41_BLOCK_DECODERS = {
             "battery",
             "unknown1",
             "bitfield1",
-            "unknown2",
+            "crypto_mode",
             "ref_area_temp",
             "bitfield2",
             "humidity_sensor_heating_pwm",
@@ -253,8 +253,8 @@ RS41_BLOCK_DECODERS = {
         },
         "block_post_process": None,
     },
-    RS41_BLOCK_UNKNOWN: {
-        "block_name": "Unknown",
+    RS41_BLOCK_NEWGPS: {
+        "block_name": "New Sat Data",
         "expected_len": -1,
         "struct": "",
         "fields": [
